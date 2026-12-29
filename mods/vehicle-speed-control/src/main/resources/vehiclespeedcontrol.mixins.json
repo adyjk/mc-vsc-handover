@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.vsc.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.vsc.mixin.VscMixinPlugin",
+  "mixins": [
+    "AbstractMinecartEntityMixin",
+    "BoatEntityMixin",
+    "LivingEntityMixin",
+    "EntityMixin",
+    "EntityVelocityMultiplierMixin",
+    "PokemonEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

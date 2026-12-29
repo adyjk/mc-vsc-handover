@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "vehiclespeedcontrol",
+  "version": "1.0.0",
+  "name": "Vehicle Speed Control / 载具调速",
+  "description": "骑乘任意载具时用百分比调节移动速度，实时生效。",
+  "authors": [ "VSC" ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [ "com.vsc.VehicleSpeedControl" ],
+    "client": [ "com.vsc.VehicleSpeedControl$Client" ],
+    "modmenu": [ "com.vsc.client.VscModMenu" ]
+  },
+  "mixins": [
+    "vehiclespeedcontrol.mixins.json",
+    { "config": "vehiclespeedcontrol.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "modmenu": "*"
+  }
+}
