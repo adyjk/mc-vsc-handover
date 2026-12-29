@@ -9,17 +9,14 @@ import org.lwjgl.glfw.GLFW;
 /**
  * 按键与滚轮处理。
  *
- * ⚠ 两类注册，时机不同，务必分清：
+ * KeyBinding 必须在 mod 初始化阶段注册：Fabric 的 KeyBindingRegistryImpl
+ * 会在 GameOptions 初始化后拒绝再次注册。
  *
- * 1. **KeyBinding 必须在 mod 初始化阶段注册**（onInitializeClient 里）。
- *    Fabric 的 KeyBindingRegistryImpl 会在 GameOptions 初始化后拒绝再次注册，
- *    抛 "GameOptions has already been initialised"。
- *    → 所以 RESET 字段用静态初始化，在本类首次加载时注册。
- *
- * 2. **GLFW scroll callback 必须在 GLFW 窗口创建之后注册**。
- *    在 mod 初始化阶段调用 GLFW.glfwSetScrollCallback 会因为 context 为 null
- *    抛 NullPointerException，直接导致游戏启动崩溃。
- *    → 所以延迟到 ClientLifecycleEvents.CLIENT_STARTED。
+ * 滚轮不再用 GLFW.glfwSetScrollCallback 覆盖原版回调（那会把原版滚轮整个吞掉，
+ * 物品栏切槽/界面滚动全部失效）。改为在客户端 Mixin
+ * {@code MouseScrollMixin} 里拦截 Mouse.onMouseScroll：
+ * 只有「在游戏内 + 骑乘中 + 按住 Ctrl」时才记入这里的 pendingWheel 并取消原版处理，
+ * 其它情况完全放行原版滚轮。
  */
 public final class VscKeys {
 
@@ -33,7 +30,6 @@ public final class VscKeys {
             ));
 
     private static double pendingWheel = 0;
-    private static boolean callbackInstalled = false;
 
     /** 触发本类静态初始化（在 mod 初始化阶段调用，确保 KeyBinding 及时注册） */
     public static void touch() {
@@ -43,23 +39,9 @@ public final class VscKeys {
         }
     }
 
-    /** 由 ClientLifecycleEvents.CLIENT_STARTED 调用（此时 GLFW 窗口已存在） */
-    public static void installScrollCallback() {
-        if (callbackInstalled) return;
-        long window = GLFW.glfwGetCurrentContext();
-        if (window == 0) {
-            System.out.println("[VSC] 滚轮回调未安装：GLFW context 为 0");
-            return;
-        }
-        try {
-            GLFW.glfwSetScrollCallback(window, (win, xOffset, yOffset) -> {
-                pendingWheel += yOffset;
-            });
-            callbackInstalled = true;
-            System.out.println("[VSC] 滚轮回调已注册 (window=" + window + ")");
-        } catch (Throwable t) {
-            System.out.println("[VSC] 滚轮回调注册失败: " + t.getClass().getSimpleName() + " - " + t.getMessage());
-        }
+    /** 由 MouseScrollMixin 在「骑乘中 + 按住 Ctrl」时调用，记下滚轮量 */
+    public static void addWheel(double yOffset) {
+        pendingWheel += yOffset;
     }
 
     public static boolean isCtrlHeld() {

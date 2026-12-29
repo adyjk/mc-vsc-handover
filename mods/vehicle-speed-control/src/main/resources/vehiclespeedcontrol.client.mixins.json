@@ -2,7 +2,9 @@
   "required": true,
   "package": "com.vsc.mixin.client",
   "compatibilityLevel": "JAVA_21",
-  "client": [],
+  "client": [
+    "MouseScrollMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

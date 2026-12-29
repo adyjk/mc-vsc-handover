@@ -52,10 +52,8 @@ public class VehicleSpeedControl implements ModInitializer {
             VscClient.init();
             VscHud.init();
 
-            // 滚轮回调必须在 GLFW 窗口创建之后注册，
-            // 否则 GLFW context 为 null 会直接 NPE 崩溃。
-            net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED
-                    .register(client -> VscKeys.installScrollCallback());
+            // 滚轮由 client Mixin（MouseScrollMixin）按需截获，不再覆盖 GLFW 滚轮回调，
+            // 否则原版滚轮（切物品栏槽位、界面滚动）会全部失效。
 
             LOGGER.info("[VSC] 客户端侧已初始化");
         }
