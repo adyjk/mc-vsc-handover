@@ -27,7 +27,7 @@
 
 | 仓库 | 可见性 | 本地路径 | 分支 / 远端 | 同步结果 | 备注 |
 |---|---|---|---|---|---|
-| `adyjk/mc-vsc-handover`（本次新建） | **Public** | `C:\Users\Administrator\Doubao\chats\2026-12-29\new-chat\mc-vsc-handover` | `master` → `origin/master` | 本提交即最新 | 因 `mc-lan-bot` 是私有仓库 TRAE 网页打不开，所以新建公开仓库承接：MC 全部文档镜像 + VSC 源码 |
+| `adyjk/mc-vsc-handover`（本次新建） | **Public** | `C:\Users\Administrator\Doubao\chats\2026-12-29\new-chat\mc-vsc-handover` | `main` → `origin/main` | 本提交即最新 | 因 `mc-lan-bot` 是私有仓库 TRAE 网页打不开，所以新建公开仓库承接：MC 全部文档镜像 + VSC 源码 |
 | `adyjk/mc-lan-bot` | Private | `C:\Users\Administrator\Doubao\chats\2026-12-28\new-chat-27\mc_lan_bot` | `master` → `origin/master` | 交接前 clean，与远端 **0/0 同步**（提交 `3bed865`）；本次交接文档也已同步提交推送 | 原 MC 文档归档地，含 bot JS，不含 VSC 源码 |
 | `adyjk/PaperSpace` | **Public** | `C:\Users\Administrator\Doubao\chats\2026-12-23\new-chat-1\PaperSpace` | `main` → `origin/main` | 交接前 clean，与远端 **0/0 同步**（提交 `9577762`，39 commits）；本次新增 `docs/HANDOVER_2026-12-29.md` + README 链接，已推送为 `555b5d4` | 仅有 1 个未跟踪文件 `cosmic_orb_v3_crop.miora`（**不是代码，保留勿删，未入库**） |
 
