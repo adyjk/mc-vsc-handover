@@ -65,6 +65,13 @@ public class VscConfigScreen extends Screen {
         addSlider("高速时视距", cfg.fastViewDistance, 2, 16, 1, "", v -> cfg.fastViewDistance = v);
         addToggle("高速 HUD 提示", cfg.showHighSpeedHud, v -> cfg.showHighSpeedHud = v);
 
+        // ---- 前方走廊预取 ----
+        addToggle("前方区块预取", cfg.corridorPrefetch, v -> cfg.corridorPrefetch = v);
+        addSlider("预取提前量 (秒)", (int) Math.round(cfg.corridorLookaheadSeconds), 1, 10, 1, " 秒",
+                v -> cfg.corridorLookaheadSeconds = v);
+        addSlider("预取走廊宽度 (列)", cfg.corridorWidthChunks, 1, 9, 2, " 列", v -> cfg.corridorWidthChunks = v);
+        addSlider("预取最远 (列)", cfg.corridorMaxAheadChunks, 8, 128, 8, " 列", v -> cfg.corridorMaxAheadChunks = v);
+
         // ---- 底部按钮 ----
         int by = this.height - 28;
         addDrawableChild(ButtonWidget.builder(Text.literal("恢复默认"), b -> {

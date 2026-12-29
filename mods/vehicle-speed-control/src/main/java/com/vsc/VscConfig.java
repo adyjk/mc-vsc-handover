@@ -54,6 +54,16 @@ public class VscConfig {
     /** 高速模式下是否在 HUD 显示提示 */
     public boolean showHighSpeedHud = true;
 
+    // ---- 前方走廊预取（chunk-director）----
+    /** 是否启用前方走廊预取（高速时提前给前方区块开票据） */
+    public boolean corridorPrefetch = true;
+    /** 预取提前量（秒）：按当前速度提前这么多秒的行程开票据，1~10 */
+    public double corridorLookaheadSeconds = 2.5;
+    /** 走廊宽度（列，自动取奇数），1~9 */
+    public int corridorWidthChunks = 5;
+    /** 走廊最远提前多少列（上限，8~128） */
+    public int corridorMaxAheadChunks = 48;
+
     private static VscConfig INSTANCE = new VscConfig();
     private static Path configDir = null;
 
@@ -96,6 +106,13 @@ public class VscConfig {
         if (highSpeedExitHoldTicks < 1) highSpeedExitHoldTicks = 1;
         if (fastViewDistance < 2) fastViewDistance = 2;
         if (fastViewDistance > 32) fastViewDistance = 32;
+        if (corridorLookaheadSeconds < 1.0) corridorLookaheadSeconds = 1.0;
+        if (corridorLookaheadSeconds > 10.0) corridorLookaheadSeconds = 10.0;
+        if (corridorWidthChunks < 1) corridorWidthChunks = 1;
+        if (corridorWidthChunks > 9) corridorWidthChunks = 9;
+        if ((corridorWidthChunks & 1) == 0) corridorWidthChunks++; // 保持奇数
+        if (corridorMaxAheadChunks < 8) corridorMaxAheadChunks = 8;
+        if (corridorMaxAheadChunks > 128) corridorMaxAheadChunks = 128;
     }
 
     public void save() {

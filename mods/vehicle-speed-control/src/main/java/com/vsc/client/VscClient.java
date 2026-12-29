@@ -58,6 +58,9 @@ public final class VscClient {
 
         // 高速模式：接收服务端开关通知，并注册离开世界/关游戏时恢复视距
         VscHighSpeed.init();
+
+        // 定格观测：记录“脚下区块未到位”的次数与时长，供高速飞行对比
+        VscFreezeWatch.init();
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
                 VscNetworking.HighSpeedPayload.ID,
                 (payload, context) -> context.client().execute(() ->

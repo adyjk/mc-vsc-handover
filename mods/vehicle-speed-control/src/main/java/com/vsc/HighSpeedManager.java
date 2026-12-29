@@ -52,6 +52,7 @@ public final class HighSpeedManager {
     public static void clear() {
         STATES.clear();
         dedicatedBaseViewDistance = -1;
+        ChunkPrefetcher.onServerStopped();
     }
 
     private static void onServerTick(MinecraftServer server) {
@@ -71,10 +72,14 @@ public final class HighSpeedManager {
                 }
                 st.aboveTicks = 0;
                 st.belowTicks = 0;
+                ChunkPrefetcher.release(player);
                 continue;
             }
 
             double speed = measureHorizontalSpeed(player, st);
+
+            // 前方走廊预取：按速度自行决定开/停（内部判断 corridorPrefetch + 阈值）
+            ChunkPrefetcher.tick(player, speed);
 
             if (speed >= cfg.highSpeedEnterBps) {
                 st.aboveTicks++;
@@ -103,7 +108,13 @@ public final class HighSpeedManager {
         }
 
         // 清理已离线玩家
-        STATES.keySet().removeIf(id -> pm.getPlayer(id) == null);
+        STATES.keySet().removeIf(id -> {
+            if (pm.getPlayer(id) == null) {
+                ChunkPrefetcher.drop(id);
+                return true;
+            }
+            return false;
+        });
 
         // 专用服务器（非整合服务端）没法改客户端渲染视距，只能改服务端全局视距
         if (!server.isSingleplayer()) {
